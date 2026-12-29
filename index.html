@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cadence. — Longitudinal Health Risk &amp; Disease Prediction</title>
+  <meta name="description" content="Clinical blood, ECG, and lifestyle screening that flags cardiovascular, metabolic, and renal disease risk up to five years before symptoms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#preview">Skip to risk preview</a>
+
+  <!-- Opening Bloom Loader (mirrors reference 00_0.0.jpg) -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading cadence">
+    <div class="loader__inner">
+      <div class="loader__subject-wrap">
+        <img
+          src="assets/hero-heart-cutout.png"
+          alt=""
+          width="864"
+          height="1152"
+          class="loader__subject"
+          decoding="sync"
+        />
+      </div>
+      <div class="loader__wordmark">cadence<span class="wordmark-dot">.</span></div>
+      <div class="loader__meta">00 &mdash; CALIBRATING COHORT</div>
+    </div>
+  </div>
+
+  <!-- Minimal Fixed Editorial Header — Logo is the word, zero glass, zero badges -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="wordmark" aria-label="cadence home">cadence<span class="wordmark-dot">.</span></a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#chapters">Models</a>
+      <a href="#preview">Preview</a>
+      <a href="#validation">Validation</a>
+      <a href="#cohort">Cohort</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Scroll-Driven Pinned Editorial Chapter Deck (01 - 05) -->
+    <section class="deck-track" id="chapters" aria-label="Health risk prediction chapters">
+      <div class="deck-stage" id="deckStage">
+        <!-- Subtle ambient drifting depth particles (canvas, zero glow) -->
+        <canvas class="deck-particles" id="deckParticles" aria-hidden="true"></canvas>
+
+        <!-- Corner registration details -->
+        <span class="stage-tick stage-tick--tl" aria-hidden="true"></span>
+        <span class="stage-tick stage-tick--tr" aria-hidden="true"></span>
+        <span class="stage-tick stage-tick--bl" aria-hidden="true"></span>
+        <span class="stage-tick stage-tick--br" aria-hidden="true"></span>
+
+        <!-- Soft vertical edge fade so scroll chapters blend together seamlessly -->
+        <div class="stage-edge-fade" aria-hidden="true"></div>
+
+        <!-- Giant Display Serif Layer — BEHIND the real photo subject (z-index: 1) -->
+        <div class="deck-backdrop-type" id="backdropType" aria-hidden="true">
+          <div class="backdrop-phrase is-active" data-chapter-bg="0">
+            <span>EARLY</span>
+            <span>RISK</span>
+          </div>
+          <div class="backdrop-phrase" data-chapter-bg="1">
+            <span>QUIET</span>
+            <span>SIGNS</span>
+          </div>
+          <div class="backdrop-phrase" data-chapter-bg="2">
+            <span>DRIFT</span>
+            <span>EARLY</span>
+          </div>
+          <div class="backdrop-phrase" data-chapter-bg="3">
+            <span>STEADY</span>
+            <span>SIGNAL</span>
+          </div>
+          <div class="backdrop-phrase" data-chapter-bg="4">
+            <span>YEARS</span>
+            <span>KEPT</span>
+          </div>
+        </div>
+
+        <!-- Center Stage: ONE Real Studio Photograph (z-index: 2, overlaps serif type!) -->
+        <div class="deck-subject-layer" id="subjectLayer">
+          <div class="deck-subject-mover" id="subjectMover">
+            <img
+              src="assets/hero-heart-cutout.png"
+              alt="Human hand cradling a deep oxblood translucent crystal anatomical heart vessel wrapped in burgundy silk ribbon and white gypsophila"
+              width="864"
+              height="1152"
+              class="deck-subject-img"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <!-- Chapter Editorial Copy + Right Spec Rail (z-index: 3) -->
+        <div class="deck-grid">
+          <!-- Left Column -->
+          <div class="deck-left">
+            <article class="chapter-copy is-active" data-chapter="0">
+              <p class="eyebrow"><span class="num">01</span> &mdash; CLINICAL RISK SCREENING</p>
+              <h1 class="chapter-title">
+                Silent risk
+                <em>seen early.</em>
+              </h1>
+              <p class="chapter-desc">
+                Longitudinal blood, ECG, and vital screening that flags heart, metabolic, and renal disease up to 5&nbsp;years before&nbsp;symptoms.
+              </p>
+              <div class="chapter-action">
+                <a class="cta-btn" href="#cohort">Reserve screening seat <span aria-hidden="true">&rarr;</span></a>
+                <p class="spots-line"><span class="num" id="heroSpots">07</span> of <span class="num">40</span> pilot seats&nbsp;left</p>
+              </div>
+            </article>
+
+            <article class="chapter-copy" data-chapter="1">
+              <p class="eyebrow"><span class="num">02</span> &mdash; CORONARY &amp; VASCULAR</p>
+              <h2 class="chapter-title">
+                Quiet arteries
+                <em>mapped clearly.</em>
+              </h2>
+              <p class="chapter-desc">
+                Combines resting waveform intervals, ApoB, and blood pressure trend to surface coronary events before plaque&nbsp;ruptures.
+              </p>
+              <div class="mini-preview" aria-label="Coronary risk trend preview">
+                <div class="mini-preview__head">
+                  <span>05-YR CORONARY CURVE</span>
+                  <span class="num">0.910 AUROC</span>
+                </div>
+                <svg viewBox="0 0 220 46" class="mini-spark" role="img" aria-label="Illustrative 5-year coronary risk projection curve">
+                  <line x1="0" y1="38" x2="220" y2="38" class="spark-axis" />
+                  <path d="M0 36 C 48 35, 92 31, 134 23 C 168 17, 194 11, 220 8" class="spark-line" />
+                  <path d="M0 37 C 48 36, 92 34, 134 30 C 168 27, 194 24, 220 22" class="spark-line spark-line--base" />
+                  <circle cx="134" cy="23" r="3" class="spark-dot" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="chapter-copy" data-chapter="2">
+              <p class="eyebrow"><span class="num">03</span> &mdash; METABOLIC &amp; GLYCEMIC</p>
+              <h2 class="chapter-title">
+                Glycemic drift
+                <em>caught early.</em>
+              </h2>
+              <p class="chapter-desc">
+                Tracks subtle multi-year shifts in HbA1c, fasting insulin, and lipid ratio long before diagnostic thresholds are&nbsp;crossed.
+              </p>
+              <div class="mini-preview" aria-label="Metabolic drift trend preview">
+                <div class="mini-preview__head">
+                  <span>05-YR GLYCEMIC DRIFT</span>
+                  <span class="num">0.924 AUROC</span>
+                </div>
+                <svg viewBox="0 0 220 46" class="mini-spark" role="img" aria-label="Illustrative 5-year metabolic risk projection curve">
+                  <line x1="0" y1="38" x2="220" y2="38" class="spark-axis" />
+                  <path d="M0 35 C 50 32, 95 28, 140 20 C 175 14, 198 11, 220 6" class="spark-line" />
+                  <path d="M0 36 C 50 36, 95 35, 140 33 C 175 31, 198 29, 220 28" class="spark-line spark-line--base" />
+                  <circle cx="140" cy="20" r="3" class="spark-dot" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="chapter-copy" data-chapter="3">
+              <p class="eyebrow"><span class="num">04</span> &mdash; RENAL &amp; FILTRATION</p>
+              <h2 class="chapter-title">
+                Filtration slope
+                <em>held steady.</em>
+              </h2>
+              <p class="chapter-desc">
+                Models year-over-year eGFR decline alongside urinary albumin and nighttime blood pressure to protect nephron&nbsp;reserve.
+              </p>
+              <div class="mini-preview" aria-label="Renal filtration preview">
+                <div class="mini-preview__head">
+                  <span>eGFR TRAJECTORY</span>
+                  <span class="num">0.896 AUROC</span>
+                </div>
+                <svg viewBox="0 0 220 46" class="mini-spark" role="img" aria-label="Illustrative renal filtration trajectory">
+                  <line x1="0" y1="38" x2="220" y2="38" class="spark-axis" />
+                  <path d="M0 10 C 52 13, 102 18, 148 25 C 180 30, 200 33, 220 36" class="spark-line" />
+                  <path d="M0 10 C 52 11, 102 12, 148 14 C 180 15, 200 17, 220 18" class="spark-line spark-line--base" />
+                  <circle cx="148" cy="25" r="3" class="spark-dot" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="chapter-copy" data-chapter="4">
+              <p class="eyebrow"><span class="num">05</span> &mdash; NEURO &amp; VASCULAR AGE</p>
+              <h2 class="chapter-title">
+                Healthy years
+                <em>kept clear.</em>
+              </h2>
+              <p class="chapter-desc">
+                Weighs heart-rate variability, arterial stiffness, and sleep recovery into a single plain-language risk&nbsp;horizon.
+              </p>
+              <div class="mini-preview" aria-label="Vascular age curve preview">
+                <div class="mini-preview__head">
+                  <span>VASCULAR AGE DELTA</span>
+                  <span class="num">0.884 AUROC</span>
+                </div>
+                <svg viewBox="0 0 220 46" class="mini-spark" role="img" aria-label="Illustrative vascular age trajectory">
+                  <line x1="0" y1="38" x2="220" y2="38" class="spark-axis" />
+                  <path d="M0 34 C 55 31, 105 26, 150 20 C 180 16, 200 14, 220 12" class="spark-line" />
+                  <path d="M0 34 C 55 33, 105 32, 150 30 C 180 28, 200 26, 220 25" class="spark-line spark-line--base" />
+                  <circle cx="150" cy="20" r="3" class="spark-dot" />
+                </svg>
+              </div>
+            </article>
+          </div>
+
+          <!-- Center Spacer reserved for subject -->
+          <div class="deck-center-spacer" aria-hidden="true"></div>
+
+          <!-- Right Metadata Spec Column (aligned cleanly to right rail) -->
+          <aside class="deck-right" aria-label="Chapter benchmark metrics">
+            <div class="spec-group is-active" data-spec="0">
+              <div class="spec-item">
+                <span class="spec-label">COHORT</span>
+                <span class="spec-value num">148,420 records</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">LEAD TIME</span>
+                <span class="spec-value num">4.2 yrs median</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">VALIDATION</span>
+                <span class="spec-value num">0.910 AUROC</span>
+              </div>
+            </div>
+
+            <div class="spec-group" data-spec="1">
+              <div class="spec-item">
+                <span class="spec-label">MARKERS</span>
+                <span class="spec-value">hs-TnI &middot; ApoB &middot; ECG</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">SENSITIVITY</span>
+                <span class="spec-value num">89.4% at 05 yr</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">BRIER ERROR</span>
+                <span class="spec-value num">0.031 calibrated</span>
+              </div>
+            </div>
+
+            <div class="spec-group" data-spec="2">
+              <div class="spec-item">
+                <span class="spec-label">MARKERS</span>
+                <span class="spec-value">HbA1c &middot; HOMA-IR</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">SPECIFICITY</span>
+                <span class="spec-value num">94.6% held-out</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">LEAD TIME</span>
+                <span class="spec-value num">5.1 yrs median</span>
+              </div>
+            </div>
+
+            <div class="spec-group" data-spec="3">
+              <div class="spec-item">
+                <span class="spec-label">MARKERS</span>
+                <span class="spec-value">eGFR &middot; uACR &middot; BP</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">COHORT</span>
+                <span class="spec-value num">62,180 patients</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">BRIER ERROR</span>
+                <span class="spec-value num">0.028 calibrated</span>
+              </div>
+            </div>
+
+            <div class="spec-group" data-spec="4">
+              <div class="spec-item">
+                <span class="spec-label">MARKERS</span>
+                <span class="spec-value">HRV &middot; PWV &middot; Sleep</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">COVERAGE</span>
+                <span class="spec-value num">96.2% interval</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">EXTERNAL</span>
+                <span class="spec-value num">0.884 AUROC</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bottom Chapter Progress Scrubber Bar (exact reference rhythm) -->
+        <div class="deck-bottom">
+          <div class="deck-counter num" id="deckCounter" aria-live="polite">01 / 06</div>
+
+          <div class="deck-scrubber" role="group" aria-label="Jump between chapters">
+            <button type="button" class="scrub-arrow" id="prevChapter" aria-label="Previous chapter">&larr;</button>
+            <div class="scrub-bars" id="scrubBars">
+              <button type="button" class="scrub-bar is-active" data-target="0" aria-label="Chapter 01: Overview"></button>
+              <button type="button" class="scrub-bar" data-target="1" aria-label="Chapter 02: Coronary risk"></button>
+              <button type="button" class="scrub-bar" data-target="2" aria-label="Chapter 03: Metabolic risk"></button>
+              <button type="button" class="scrub-bar" data-target="3" aria-label="Chapter 04: Renal risk"></button>
+              <button type="button" class="scrub-bar" data-target="4" aria-label="Chapter 05: Vascular age"></button>
+              <button type="button" class="scrub-bar" data-target="5" aria-label="Chapter 06: Full panorama"></button>
+            </div>
+            <button type="button" class="scrub-arrow" id="nextChapter" aria-label="Next chapter">&rarr;</button>
+          </div>
+
+          <div class="deck-cue" id="deckCue">SCROLL TO EXPLORE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 06 Panorama Finale (mirrors reference 06_9.0.jpg) -->
+    <section class="panorama" id="panorama" aria-labelledby="panoramaTitle">
+      <div class="container">
+        <div class="panorama__head">
+          <p class="eyebrow"><span class="num">06</span> &mdash; FIVE HORIZONS, ONE RECORD</p>
+          <h2 class="panorama__title" id="panoramaTitle">
+            SEE YOUR FUTURE
+            <em>clearly.</em>
+          </h2>
+        </div>
+
+        <!-- Five hairline editorial model panels (NO emoji cards, NO rounded SaaS boxes) -->
+        <div class="panel-strip">
+          <article class="panel-card">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <div class="panel-card__index num">01</div>
+            <h3 class="panel-card__title">Coronary Events</h3>
+            <p class="panel-card__sub">ECG intervals, ApoB, blood pressure&nbsp;trend.</p>
+            <svg viewBox="0 0 120 34" class="panel-spark" aria-hidden="true">
+              <path d="M0 29 C 30 28, 60 22, 90 14 C 102 10, 112 8, 120 6" />
+            </svg>
+            <div class="panel-card__metric num">0.910 AUROC</div>
+          </article>
+
+          <article class="panel-card">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <div class="panel-card__index num">02</div>
+            <h3 class="panel-card__title">Type 2 Diabetes</h3>
+            <p class="panel-card__sub">HbA1c velocity, fasting insulin, BMI&nbsp;slope.</p>
+            <svg viewBox="0 0 120 34" class="panel-spark" aria-hidden="true">
+              <path d="M0 30 C 28 28, 56 23, 86 15 C 100 11, 112 7, 120 5" />
+            </svg>
+            <div class="panel-card__metric num">0.924 AUROC</div>
+          </article>
+
+          <article class="panel-card">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <div class="panel-card__index num">03</div>
+            <h3 class="panel-card__title">Chronic Kidney</h3>
+            <p class="panel-card__sub">eGFR slope, uACR ratio, nocturnal&nbsp;BP.</p>
+            <svg viewBox="0 0 120 34" class="panel-spark" aria-hidden="true">
+              <path d="M0 8 C 30 11, 60 16, 90 23 C 104 26, 112 28, 120 30" />
+            </svg>
+            <div class="panel-card__metric num">0.896 AUROC</div>
+          </article>
+
+          <article class="panel-card">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <div class="panel-card__index num">04</div>
+            <h3 class="panel-card__title">Stroke &amp; AFib</h3>
+            <p class="panel-card__sub">Rhythm entropy, systolic load, arterial&nbsp;age.</p>
+            <svg viewBox="0 0 120 34" class="panel-spark" aria-hidden="true">
+              <path d="M0 28 C 35 26, 65 23, 92 16 C 105 12, 113 10, 120 9" />
+            </svg>
+            <div class="panel-card__metric num">0.884 AUROC</div>
+          </article>
+
+          <article class="panel-card">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <div class="panel-card__index num">05</div>
+            <h3 class="panel-card__title">Heart Failure</h3>
+            <p class="panel-card__sub">NT-proBNP, resting HR, recovery&nbsp;index.</p>
+            <svg viewBox="0 0 120 34" class="panel-spark" aria-hidden="true">
+              <path d="M0 29 C 32 27, 64 21, 92 13 C 104 10, 112 8, 120 7" />
+            </svg>
+            <div class="panel-card__metric num">0.903 AUROC</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Title & Preview Workbench -->
+    <section class="preview-section" id="preview" aria-labelledby="previewTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="num">07</span> &mdash; LIVE MODEL PREVIEW</p>
+            <h2 class="section-title" id="previewTitle">Adjust a clinical profile, watch the curve&nbsp;shift.</h2>
+          </div>
+          <p class="section-note">
+            Every figure below is an illustrative demonstration curve based on published framing factors, not a clinical&nbsp;diagnosis.
+          </p>
+        </div>
+
+        <div class="preview-frame">
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+
+          <div class="preview-controls" role="group" aria-label="Clinical baseline inputs">
+            <div class="control-row">
+              <div class="control-head">
+                <label for="inputAge">Age</label>
+                <output for="inputAge" id="outAge" class="num">46 yrs</output>
+              </div>
+              <input id="inputAge" type="range" min="25" max="80" value="46" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-head">
+                <label for="inputSbp">Systolic BP</label>
+                <output for="inputSbp" id="outSbp" class="num">126 mmHg</output>
+              </div>
+              <input id="inputSbp" type="range" min="95" max="185" value="126" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-head">
+                <label for="inputApob">ApoB Lipid</label>
+                <output for="inputApob" id="outApob" class="num">92 mg/dL</output>
+              </div>
+              <input id="inputApob" type="range" min="55" max="175" value="92" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-head">
+                <label for="inputHba1c">HbA1c</label>
+                <output for="inputHba1c" id="outHba1c" class="num">5.4%</output>
+              </div>
+              <input id="inputHba1c" type="range" min="4.5" max="9.0" step="0.1" value="5.4" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-head">
+                <label for="inputHrv">Resting HRV</label>
+                <output for="inputHrv" id="outHrv" class="num">48 ms</output>
+              </div>
+              <input id="inputHrv" type="range" min="15" max="95" value="48" />
+            </div>
+          </div>
+
+          <div class="preview-output">
+            <div class="risk-summary">
+              <div class="risk-stat">
+                <span class="spec-label">05-YR COMPOSITE RISK</span>
+                <span class="risk-stat__value num" id="riskFive">4.2%</span>
+              </div>
+              <div class="risk-stat">
+                <span class="spec-label">10-YR COMPOSITE RISK</span>
+                <span class="risk-stat__value num" id="riskTen">9.8%</span>
+              </div>
+              <div class="risk-stat">
+                <span class="spec-label">PRIMARY DRIVER</span>
+                <span class="risk-stat__driver" id="riskDriver">Systolic load</span>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="riskCurveCanvas" width="720" height="270" role="img" aria-label="Interactive 10-year disease risk curve chart"></canvas>
+            </div>
+
+            <div class="preview-legend">
+              <span><i class="swatch swatch--accent" aria-hidden="true"></i>Selected profile (with 90% band)</span>
+              <span><i class="swatch swatch--base" aria-hidden="true"></i>Optimal baseline cohort</span>
+              <span class="num" id="riskBandLabel">BAND: LOW&ndash;MODERATE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Validation Numbers Ledger (Line everything up, real numbers, one grey) -->
+    <section class="validation-section" id="validation" aria-labelledby="validationTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="num">08</span> &mdash; BENCHMARK LEDGER</p>
+            <h2 class="section-title" id="validationTitle">Measured across held-out hospital&nbsp;cohorts.</h2>
+          </div>
+          <p class="section-note">
+            Representative validation figures formatted with fixed-width slashed zeros for rapid clinical&nbsp;comparison.
+          </p>
+        </div>
+
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">Risk Horizon</th>
+                <th scope="col" class="align-right">Cohort Size</th>
+                <th scope="col" class="align-right">AUROC</th>
+                <th scope="col" class="align-right">Specificity</th>
+                <th scope="col" class="align-right">Brier Error</th>
+                <th scope="col" class="align-right">Lead Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ledger__name"><span class="num ledger__idx">01</span>Coronary Events (05-yr)</td>
+                <td class="align-right num">148,420</td>
+                <td class="align-right num">0.910</td>
+                <td class="align-right num">93.2%</td>
+                <td class="align-right num">0.031</td>
+                <td class="align-right num">4.2 yrs</td>
+              </tr>
+              <tr>
+                <td class="ledger__name"><span class="num ledger__idx">02</span>Type 2 Diabetes (05-yr)</td>
+                <td class="align-right num">112,890</td>
+                <td class="align-right num">0.924</td>
+                <td class="align-right num">94.6%</td>
+                <td class="align-right num">0.024</td>
+                <td class="align-right num">5.1 yrs</td>
+              </tr>
+              <tr>
+                <td class="ledger__name"><span class="num ledger__idx">03</span>Chronic Kidney (05-yr)</td>
+                <td class="align-right num">62,180</td>
+                <td class="align-right num">0.896</td>
+                <td class="align-right num">91.8%</td>
+                <td class="align-right num">0.028</td>
+                <td class="align-right num">3.8 yrs</td>
+              </tr>
+              <tr>
+                <td class="ledger__name"><span class="num ledger__idx">04</span>Stroke &amp; AFib (10-yr)</td>
+                <td class="align-right num">94,640</td>
+                <td class="align-right num">0.884</td>
+                <td class="align-right num">90.5%</td>
+                <td class="align-right num">0.036</td>
+                <td class="align-right num">4.7 yrs</td>
+              </tr>
+              <tr>
+                <td class="ledger__name"><span class="num ledger__idx">05</span>Heart Failure (05-yr)</td>
+                <td class="align-right num">78,310</td>
+                <td class="align-right num">0.903</td>
+                <td class="align-right num">92.4%</td>
+                <td class="align-right num">0.029</td>
+                <td class="align-right num">3.9 yrs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinician Voices — Hanging Quotes -->
+    <section class="quotes-section" id="voices" aria-labelledby="quotesTitle">
+      <div class="container">
+        <p class="eyebrow"><span class="num">09</span> &mdash; CLINICAL NOTES</p>
+        <h2 class="sr-only" id="quotesTitle">Clinician perspectives</h2>
+
+        <div class="quotes-grid">
+          <figure class="quote-block">
+            <blockquote class="hanging-quote">
+              Preventive cardiology fails when risk shows up as a single opaque score. Seeing the exact trajectory four years early gives the patient something calm and concrete to act&nbsp;on.
+            </blockquote>
+            <figcaption class="quote-meta">
+              <span class="quote-author">Dr. Meera Subramanian</span>
+              <span class="quote-role">Preventive Cardiology &middot; Demo Cohort Review</span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-block">
+            <blockquote class="hanging-quote">
+              Our clinics do not need another flashing dashboard. We need calibrated numbers, clean intervals, and one quiet brief every morning before rounds&nbsp;begin.
+            </blockquote>
+            <figcaption class="quote-meta">
+              <span class="quote-author">Dr. Henrik Lindholm</span>
+              <span class="quote-role">Internal Medicine &middot; Pilot Partner Note</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cohort Reservation — THE ONLY FROSTED GLASS SURFACE ON THE ENTIRE SITE -->
+    <section class="cohort-section" id="cohort" aria-labelledby="cohortTitle">
+      <div class="container cohort-layout">
+        <div class="cohort-backdrop-lines" aria-hidden="true"></div>
+
+        <div class="cohort-copy">
+          <p class="eyebrow"><span class="num">10</span> &mdash; Q01 PILOT COHORT</p>
+          <h2 class="section-title" id="cohortTitle">Bring early risk screening to your&nbsp;clinic.</h2>
+          <p class="cohort-body">
+            We onboard forty outpatient teams per quarter so every calibration review is led directly by our biostatistics&nbsp;staff.
+          </p>
+          <div class="cohort-counter">
+            <span class="cohort-counter__num num" id="cohortSpots">07 / 40</span>
+            <span class="cohort-counter__label">pilot clinic seats remaining this&nbsp;quarter</span>
+          </div>
+        </div>
+
+        <!-- Single Glass Surface ("Glass only once") with corner details & coloured shadow -->
+        <form class="glass-card" id="cohortForm" novalidate>
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              placeholder="Dr. Arjun Nair"
+              aria-describedby="errName"
+            />
+            <p class="field-error" id="errName" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="workEmail">Clinic or work email</label>
+            <input
+              id="workEmail"
+              name="workEmail"
+              type="email"
+              autocomplete="email"
+              placeholder="name@hospital.org"
+              aria-describedby="errEmail"
+            />
+            <p class="field-error" id="errEmail" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="panelFocus">Primary risk panel</label>
+            <select id="panelFocus" name="panelFocus" aria-describedby="errPanel">
+              <option value="">Choose a primary panel</option>
+              <option value="coronary">01 &mdash; Coronary &amp; Vascular</option>
+              <option value="metabolic">02 &mdash; Metabolic &amp; Glycemic</option>
+              <option value="renal">03 &mdash; Renal &amp; Filtration</option>
+              <option value="full">04 &mdash; Full Five-Horizon Bundle</option>
+            </select>
+            <p class="field-error" id="errPanel" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- ONE BUTTON ONLY, renamed with specific action verb, single line -->
+          <button type="submit" class="cta-btn cta-btn--block" id="submitBtn">
+            Reserve screening seat <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="wordmark wordmark--footer">cadence<span class="wordmark-dot">.</span></a>
+        <p class="footer-note">Longitudinal risk screening for outpatient&nbsp;medicine.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#chapters">Models</a>
+        <a href="#preview">Preview</a>
+        <a href="#validation">Validation</a>
+        <a href="#cohort">Cohort</a>
+      </div>
+
+      <div class="footer-meta num">
+        <span>EDITION 2026 &mdash; REV 04.02</span>
+        <span>DEMO BENCHMARK DATA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
