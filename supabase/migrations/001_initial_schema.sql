@@ -242,3 +242,14 @@ grant execute on function public.check_rate_limit(text, integer, integer) to ser
 -- 5. Helper: Promote your own account to Admin (run manually after signup!)
 -- ---------------------------------------------------------------------
 -- update public.profiles set role = 'admin' where email = 'you@yourdomain.com';
+
+-- ---------------------------------------------------------------------
+-- 6. Explicit Data API grants for the server-side secret key
+--    RLS policies and SQL table privileges are separate controls.
+--    Only service_role receives table access; browser roles receive none.
+-- ---------------------------------------------------------------------
+grant usage on schema public to service_role;
+grant select on public.profiles to service_role;
+grant select, insert, update, delete on public.cohort_reservations to service_role;
+grant select, insert, delete on public.saved_assessments to service_role;
+grant select, insert, update, delete on public.api_rate_limits to service_role;
