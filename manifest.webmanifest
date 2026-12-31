@@ -1,0 +1,15 @@
+{
+  "name": "cadence. — Health Risk & Disease Prediction",
+  "short_name": "cadence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141211",
+  "theme_color": "#1c0b0e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

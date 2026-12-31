@@ -1,24 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>cadence. — Longitudinal Health Risk &amp; Disease Prediction</title>
   <meta name="description" content="Clinical blood, ECG, and lifestyle screening that flags cardiovascular, metabolic, and renal disease risk up to five years before symptoms." />
+  <meta name="theme-color" content="#1c0b0e" />
+  <meta property="og:title" content="cadence. — Longitudinal Health Risk &amp; Disease Prediction" />
+  <meta property="og:description" content="Flagging cardiovascular, metabolic, renal, and vascular risk years before symptoms." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/hero-heart-original.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="cadence. — Longitudinal Health Risk &amp; Disease Prediction" />
+  <meta name="twitter:description" content="Flagging cardiovascular, metabolic, renal, and vascular risk years before symptoms." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-loading">
   <a class="skip-link" href="#preview">Skip to risk preview</a>
 
-  <!-- Opening Bloom Loader (mirrors reference 00_0.0.jpg) -->
+  <!-- Opening Bloom Loader -->
   <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading cadence">
     <div class="loader__inner">
       <div class="loader__subject-wrap">
         <img
-          src="assets/hero-heart-cutout.png"
+          src="assets/hero-heart-cutout.webp"
           alt=""
           width="864"
           height="1152"
@@ -31,7 +42,7 @@
     </div>
   </div>
 
-  <!-- Minimal Fixed Editorial Header — Logo is the word, zero glass, zero badges -->
+  <!-- Minimal Fixed Editorial Header — Wordmark, single-line links, subtle dark/light toggle -->
   <header class="site-header" id="siteHeader">
     <a href="#top" class="wordmark" aria-label="cadence home">cadence<span class="wordmark-dot">.</span></a>
     <nav class="site-nav" aria-label="Primary navigation">
@@ -39,6 +50,8 @@
       <a href="#preview">Preview</a>
       <a href="#validation">Validation</a>
       <a href="#cohort">Cohort</a>
+      <a href="portal.html" class="nav-portal">Portal</a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="true" aria-label="Switch to light mode">Light</button>
     </nav>
   </header>
 
@@ -46,7 +59,6 @@
     <!-- Scroll-Driven Pinned Editorial Chapter Deck (01 - 05) -->
     <section class="deck-track" id="chapters" aria-label="Health risk prediction chapters">
       <div class="deck-stage" id="deckStage">
-        <!-- Subtle ambient drifting depth particles (canvas, zero glow) -->
         <canvas class="deck-particles" id="deckParticles" aria-hidden="true"></canvas>
 
         <!-- Corner registration details -->
@@ -55,10 +67,9 @@
         <span class="stage-tick stage-tick--bl" aria-hidden="true"></span>
         <span class="stage-tick stage-tick--br" aria-hidden="true"></span>
 
-        <!-- Soft vertical edge fade so scroll chapters blend together seamlessly -->
         <div class="stage-edge-fade" aria-hidden="true"></div>
 
-        <!-- Giant Display Serif Layer — BEHIND the real photo subject (z-index: 1) -->
+        <!-- Giant Display Serif Layer — BEHIND the 5 anatomical crystal subjects (z-index: 1) -->
         <div class="deck-backdrop-type" id="backdropType" aria-hidden="true">
           <div class="backdrop-phrase is-active" data-chapter-bg="0">
             <span>EARLY</span>
@@ -82,24 +93,64 @@
           </div>
         </div>
 
-        <!-- Center Stage: ONE Real Studio Photograph (z-index: 2, overlaps serif type!) -->
+        <!-- Center Stage: 5 Cross-Fading Studio Crystal Organs (z-index: 2) -->
         <div class="deck-subject-layer" id="subjectLayer">
           <div class="deck-subject-mover" id="subjectMover">
             <img
-              src="assets/hero-heart-cutout.png"
-              alt="Human hand cradling a deep oxblood translucent crystal anatomical heart vessel wrapped in burgundy silk ribbon and white gypsophila"
+              src="assets/hero-heart-cutout.webp"
+              alt="Human hand cradling a deep oxblood translucent crystal anatomical heart vessel"
+              width="864"
+              height="1152"
+              class="deck-subject-img is-active"
+              data-organ="0"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <img
+              src="assets/organ_02_coronary-cutout.webp"
+              alt="Human hand holding a crimson hand-blown glass coronary arterial tree"
               width="864"
               height="1152"
               class="deck-subject-img"
+              data-organ="1"
               loading="eager"
-              fetchpriority="high"
+              decoding="async"
+            />
+            <img
+              src="assets/organ_03_metabolic-cutout.webp"
+              alt="Human hand cradling a smoked-amber optical glass metabolic pancreas sculpture"
+              width="864"
+              height="1152"
+              class="deck-subject-img"
+              data-organ="2"
+              loading="eager"
+              decoding="async"
+            />
+            <img
+              src="assets/organ_04_renal-cutout.webp"
+              alt="Human hand cradling a smoked-sage quartz optical glass kidney with filtration tubules"
+              width="864"
+              height="1152"
+              class="deck-subject-img"
+              data-organ="3"
+              loading="eager"
+              decoding="async"
+            />
+            <img
+              src="assets/organ_05_neuro-cutout.webp"
+              alt="Human hand cradling a smoked-plum optical glass human brain sculpture"
+              width="864"
+              height="1152"
+              class="deck-subject-img"
+              data-organ="4"
+              loading="eager"
+              decoding="async"
             />
           </div>
         </div>
 
         <!-- Chapter Editorial Copy + Right Spec Rail (z-index: 3) -->
         <div class="deck-grid">
-          <!-- Left Column -->
           <div class="deck-left">
             <article class="chapter-copy is-active" data-chapter="0">
               <p class="eyebrow"><span class="num">01</span> &mdash; CLINICAL RISK SCREENING</p>
@@ -112,7 +163,7 @@
               </p>
               <div class="chapter-action">
                 <a class="cta-btn" href="#cohort">Reserve screening seat <span aria-hidden="true">&rarr;</span></a>
-                <p class="spots-line"><span class="num" id="heroSpots">07</span> of <span class="num">40</span> pilot seats&nbsp;left</p>
+                <p class="spots-line"><span class="num" id="heroSpots">07</span> of <span class="num" id="heroTotal">40</span> pilot seats&nbsp;left</p>
               </div>
             </article>
 
@@ -209,10 +260,8 @@
             </article>
           </div>
 
-          <!-- Center Spacer reserved for subject -->
           <div class="deck-center-spacer" aria-hidden="true"></div>
 
-          <!-- Right Metadata Spec Column (aligned cleanly to right rail) -->
           <aside class="deck-right" aria-label="Chapter benchmark metrics">
             <div class="spec-group is-active" data-spec="0">
               <div class="spec-item">
@@ -291,18 +340,17 @@
           </aside>
         </div>
 
-        <!-- Bottom Chapter Progress Scrubber Bar (exact reference rhythm) -->
         <div class="deck-bottom">
           <div class="deck-counter num" id="deckCounter" aria-live="polite">01 / 06</div>
 
           <div class="deck-scrubber" role="group" aria-label="Jump between chapters">
             <button type="button" class="scrub-arrow" id="prevChapter" aria-label="Previous chapter">&larr;</button>
             <div class="scrub-bars" id="scrubBars">
-              <button type="button" class="scrub-bar is-active" data-target="0" aria-label="Chapter 01: Overview"></button>
+              <button type="button" class="scrub-bar is-active" data-target="0" aria-label="Chapter 01: Heart overview"></button>
               <button type="button" class="scrub-bar" data-target="1" aria-label="Chapter 02: Coronary risk"></button>
               <button type="button" class="scrub-bar" data-target="2" aria-label="Chapter 03: Metabolic risk"></button>
               <button type="button" class="scrub-bar" data-target="3" aria-label="Chapter 04: Renal risk"></button>
-              <button type="button" class="scrub-bar" data-target="4" aria-label="Chapter 05: Vascular age"></button>
+              <button type="button" class="scrub-bar" data-target="4" aria-label="Chapter 05: Neuro and vascular age"></button>
               <button type="button" class="scrub-bar" data-target="5" aria-label="Chapter 06: Full panorama"></button>
             </div>
             <button type="button" class="scrub-arrow" id="nextChapter" aria-label="Next chapter">&rarr;</button>
@@ -313,7 +361,7 @@
       </div>
     </section>
 
-    <!-- Chapter 06 Panorama Finale (mirrors reference 06_9.0.jpg) -->
+    <!-- Chapter 06 Panorama Finale -->
     <section class="panorama" id="panorama" aria-labelledby="panoramaTitle">
       <div class="container">
         <div class="panorama__head">
@@ -324,7 +372,6 @@
           </h2>
         </div>
 
-        <!-- Five hairline editorial model panels (NO emoji cards, NO rounded SaaS boxes) -->
         <div class="panel-strip">
           <article class="panel-card">
             <span class="corner corner--tl" aria-hidden="true"></span>
@@ -389,7 +436,7 @@
       </div>
     </section>
 
-    <!-- Interactive Title & Preview Workbench -->
+    <!-- Interactive Model Preview Workbench (07) + Save Snapshot to Account -->
     <section class="preview-section" id="preview" aria-labelledby="previewTitle">
       <div class="container">
         <div class="section-header">
@@ -475,12 +522,27 @@
               <span><i class="swatch swatch--base" aria-hidden="true"></i>Optimal baseline cohort</span>
               <span class="num" id="riskBandLabel">BAND: LOW&ndash;MODERATE</span>
             </div>
+
+            <div class="save-snapshot">
+              <input
+                type="text"
+                id="snapshotLabel"
+                class="snapshot-input"
+                maxlength="80"
+                placeholder="Label (e.g. Baseline Q1 — avoid real patient names)"
+                aria-label="Snapshot label"
+              />
+              <button type="button" class="snapshot-btn" id="saveSnapshotBtn">Save to portal</button>
+            </div>
+            <p class="snapshot-status" id="snapshotStatus" role="status" aria-live="polite">
+              <a href="portal.html" class="inline-link">Sign in to Portal</a> to save and compare risk profiles.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Validation Numbers Ledger (Line everything up, real numbers, one grey) -->
+    <!-- Validation Numbers Ledger (08) -->
     <section class="validation-section" id="validation" aria-labelledby="validationTitle">
       <div class="container">
         <div class="section-header">
@@ -552,7 +614,7 @@
       </div>
     </section>
 
-    <!-- Clinician Voices — Hanging Quotes -->
+    <!-- Clinician Voices — Hanging Quotes (09) -->
     <section class="quotes-section" id="voices" aria-labelledby="quotesTitle">
       <div class="container">
         <p class="eyebrow"><span class="num">09</span> &mdash; CLINICAL NOTES</p>
@@ -582,7 +644,7 @@
       </div>
     </section>
 
-    <!-- Cohort Reservation — THE ONLY FROSTED GLASS SURFACE ON THE ENTIRE SITE -->
+    <!-- Cohort Reservation — THE ONLY FROSTED GLASS SURFACE ON THE ENTIRE SITE (10) -->
     <section class="cohort-section" id="cohort" aria-labelledby="cohortTitle">
       <div class="container cohort-layout">
         <div class="cohort-backdrop-lines" aria-hidden="true"></div>
@@ -599,12 +661,17 @@
           </div>
         </div>
 
-        <!-- Single Glass Surface ("Glass only once") with corner details & coloured shadow -->
         <form class="glass-card" id="cohortForm" novalidate>
           <span class="corner corner--tl" aria-hidden="true"></span>
           <span class="corner corner--tr" aria-hidden="true"></span>
           <span class="corner corner--bl" aria-hidden="true"></span>
           <span class="corner corner--br" aria-hidden="true"></span>
+
+          <!-- Honeypot field hidden from human visitors -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="hpWebsite">Website</label>
+            <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
 
           <div class="field">
             <label for="fullName">Full name</label>
@@ -644,7 +711,6 @@
             <p class="field-error" id="errPanel" role="alert" aria-live="polite"></p>
           </div>
 
-          <!-- ONE BUTTON ONLY, renamed with specific action verb, single line -->
           <button type="submit" class="cta-btn cta-btn--block" id="submitBtn">
             Reserve screening seat <span aria-hidden="true">&rarr;</span>
           </button>
@@ -665,12 +731,13 @@
       <div class="footer-links">
         <a href="#chapters">Models</a>
         <a href="#preview">Preview</a>
-        <a href="#validation">Validation</a>
-        <a href="#cohort">Cohort</a>
+        <a href="portal.html">Portal</a>
+        <a href="admin.html">Admin</a>
+        <a href="privacy.html">Privacy</a>
       </div>
 
       <div class="footer-meta num">
-        <span>EDITION 2026 &mdash; REV 04.02</span>
+        <span>EDITION 2026 &mdash; REV 05.00</span>
         <span>DEMO BENCHMARK DATA</span>
       </div>
     </div>

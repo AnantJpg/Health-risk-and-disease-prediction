@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — cadence. Pilot Cohort Reservations</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header site-header--static">
+    <a href="index.html" class="wordmark" aria-label="cadence home">cadence<span class="wordmark-dot">.</span></a>
+    <nav class="site-nav" aria-label="Admin navigation">
+      <a href="index.html">Site</a>
+      <a href="portal.html">Portal</a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="true">Light</button>
+    </nav>
+  </header>
+
+  <main class="app-page">
+    <div class="container">
+      <div class="app-head">
+        <div>
+          <p class="eyebrow"><span class="num">01</span> &mdash; ADMIN CONSOLE</p>
+          <h1 class="section-title">Cohort <em>reservations.</em></h1>
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:center;">
+          <button type="button" class="snapshot-btn" id="exportCsvBtn" hidden>Export CSV</button>
+          <button type="button" class="danger-btn" id="signOutBtn" hidden>Sign out</button>
+        </div>
+      </div>
+
+      <div class="notice-bar" id="adminNotice" hidden></div>
+
+      <!-- Admin Sign-in View -->
+      <section class="auth-panel" id="adminAuthView" aria-label="Admin sign in">
+        <div class="glass-card">
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+          <p class="eyebrow" style="margin:0;">RESTRICTED ACCESS</p>
+          <form id="adminLoginForm" novalidate>
+            <div class="field">
+              <label for="adminEmail">Admin email</label>
+              <input id="adminEmail" type="email" autocomplete="email" placeholder="admin@yourdomain.com" />
+              <p class="field-error" id="errAdminEmail" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="adminPassword">Password</label>
+              <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password" />
+              <p class="field-error" id="errAdminPassword" role="alert"></p>
+            </div>
+            <button type="submit" class="cta-btn cta-btn--block" id="adminLoginBtn">Sign in to Admin &rarr;</button>
+            <p class="form-status" id="adminAuthStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Authenticated Admin Dashboard -->
+      <section id="adminDashView" hidden aria-label="Cohort reservations manager">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="spec-label">TOTAL REQUESTS</span>
+            <span class="kpi-box__val num" id="kpiTotal">00</span>
+          </div>
+          <div class="kpi-box">
+            <span class="spec-label">PENDING REVIEW</span>
+            <span class="kpi-box__val num" id="kpiPending">00</span>
+          </div>
+          <div class="kpi-box">
+            <span class="spec-label">APPROVED</span>
+            <span class="kpi-box__val num" id="kpiApproved">00</span>
+          </div>
+          <div class="kpi-box">
+            <span class="spec-label">SEATS LEFT</span>
+            <span class="kpi-box__val num" id="kpiSpots">40</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter by status">
+            <button type="button" class="chip-btn is-active" data-status="">All</button>
+            <button type="button" class="chip-btn" data-status="pending">Pending</button>
+            <button type="button" class="chip-btn" data-status="approved">Approved</button>
+            <button type="button" class="chip-btn" data-status="waitlist">Waitlist</button>
+            <button type="button" class="chip-btn" data-status="declined">Declined</button>
+          </div>
+          <button type="button" class="chip-btn" id="refreshBtn">Refresh</button>
+        </div>
+
+        <div class="ledger-wrap" id="resTableWrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">Clinic Contact</th>
+                <th scope="col">Email</th>
+                <th scope="col">Panel</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="align-right">Submitted</th>
+                <th scope="col" class="align-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="resBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="resEmpty" hidden>No reservations match this filter.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="wordmark wordmark--footer">cadence<span class="wordmark-dot">.</span></a>
+        <p class="footer-note">Protected by Supabase Auth &amp; server-side role checks.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="portal.html">Portal</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div class="footer-meta num">
+        <span>ADMIN RBAC ENABLED</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

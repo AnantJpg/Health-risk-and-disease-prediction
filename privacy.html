@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy &amp; Medical Disclaimer — cadence.</title>
+  <meta name="description" content="Privacy notice, data minimization policy, and non-diagnostic disclaimer for cadence." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header site-header--static">
+    <a href="index.html" class="wordmark" aria-label="cadence home">cadence<span class="wordmark-dot">.</span></a>
+    <nav class="site-nav" aria-label="Legal navigation">
+      <a href="index.html">Home</a>
+      <a href="portal.html">Portal</a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="true">Light</button>
+    </nav>
+  </header>
+
+  <main class="app-page">
+    <div class="container">
+      <div class="prose-card">
+        <p class="eyebrow"><span class="num">01</span> &mdash; PRIVACY &amp; DISCLAIMER</p>
+        <h1 class="section-title">Clear limits, honest&nbsp;data.</h1>
+
+        <h2>Non-diagnostic disclaimer</h2>
+        <p>The interactive risk preview curve, benchmark ledger figures, and saved portal profiles are illustrative educational demonstrations only. They are not medical advice, diagnosis, or treatment recommendations.</p>
+
+        <h2>Data collected</h2>
+        <p>When you submit the pilot cohort form, cadence stores your name, work email, selected risk panel, and submission timestamp in Supabase PostgreSQL solely to review and respond to your pilot request. No patient health records (PHI) should be entered into this application.</p>
+
+        <h2>Account security</h2>
+        <p>User accounts are managed by Supabase Auth with row-level security enabled on every database table so each member can access only their own saved preview profiles. Administrative access to cohort reservations requires an explicit server-verified <code>admin</code> role.</p>
+
+        <h2>Data removal</h2>
+        <p>Signed-in members may delete any saved preview profile at any time directly inside the Portal. To request removal of a cohort reservation email, contact the site administrator.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="wordmark wordmark--footer">cadence<span class="wordmark-dot">.</span></a>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="portal.html">Portal</a>
+      </div>
+      <div class="footer-meta num">
+        <span>UPDATED 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="privacy.js"></script>
+</body>
+</html>

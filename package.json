@@ -1,0 +1,15 @@
+{
+  "name": "cadence-health-risk-platform",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "cadence. — Longitudinal Health Risk & Disease Prediction (Netlify Functions + Supabase)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test:api": "node tests/smoke-check.mjs"
+  }
+}

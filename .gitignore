@@ -1,0 +1,13 @@
+# Environment secrets — never commit real keys
+.env
+.env.*
+!.env.example
+
+# Dependencies & Netlify local artifacts
+node_modules/
+.netlify/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal — cadence. Saved Risk Assessments</title>
+  <meta name="description" content="Sign in to save, review, and compare illustrative health risk preview snapshots." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header site-header--static">
+    <a href="index.html" class="wordmark" aria-label="cadence home">cadence<span class="wordmark-dot">.</span></a>
+    <nav class="site-nav" aria-label="Portal navigation">
+      <a href="index.html#preview">Risk Preview</a>
+      <a href="admin.html">Admin</a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="true">Light</button>
+    </nav>
+  </header>
+
+  <main class="app-page">
+    <div class="container">
+      <div class="app-head">
+        <div>
+          <p class="eyebrow"><span class="num">01</span> &mdash; ACCOUNT PORTAL</p>
+          <h1 class="section-title">Saved risk <em>snapshots.</em></h1>
+        </div>
+        <button type="button" class="danger-btn" id="signOutBtn" hidden>Sign out</button>
+      </div>
+
+      <div class="notice-bar" id="setupNotice" hidden></div>
+
+      <!-- Auth Card (shown when signed out) -->
+      <section class="auth-panel" id="authView" aria-label="Account sign in">
+        <div class="glass-card">
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="auth-tab is-active" data-mode="signin" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="auth-tab" data-mode="signup" role="tab" aria-selected="false">Create account</button>
+            <button type="button" class="auth-tab" data-mode="reset" role="tab" aria-selected="false">Reset</button>
+          </div>
+
+          <form id="authForm" novalidate>
+            <div class="field" id="nameField" hidden>
+              <label for="authName">Full name</label>
+              <input id="authName" type="text" autocomplete="name" placeholder="Dr. Maya Rao" />
+              <p class="field-error" id="errAuthName" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="authEmail">Email address</label>
+              <input id="authEmail" type="email" autocomplete="email" placeholder="you@clinic.org" required />
+              <p class="field-error" id="errAuthEmail" role="alert"></p>
+            </div>
+
+            <div class="field" id="passwordField">
+              <label for="authPassword">Password</label>
+              <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" />
+              <p class="field-error" id="errAuthPassword" role="alert"></p>
+            </div>
+
+            <button type="submit" class="cta-btn cta-btn--block" id="authSubmitBtn">Sign in &rarr;</button>
+            <p class="form-status" id="authStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Authenticated Portal View -->
+      <section id="portalView" hidden aria-label="Saved assessments workspace">
+        <div class="notice-bar">
+          Educational preview storage only &mdash; do <strong>not</strong> enter real patient names, medical record numbers, or identifiable health information (PHI).
+        </div>
+
+        <p class="section-note" style="justify-self:start;margin-bottom:1.75rem;" id="userGreeting"></p>
+
+        <div class="toolbar">
+          <p class="eyebrow" style="margin:0;">YOUR SAVED PROFILES</p>
+          <a class="cta-btn" href="index.html#preview">New profile preview &rarr;</a>
+        </div>
+
+        <div class="ledger-wrap" id="assessmentsWrap">
+          <table class="ledger" id="assessmentsTable">
+            <thead>
+              <tr>
+                <th scope="col">Label</th>
+                <th scope="col" class="align-right">Age / BP / ApoB</th>
+                <th scope="col" class="align-right">HbA1c / HRV</th>
+                <th scope="col" class="align-right">05-Yr</th>
+                <th scope="col" class="align-right">10-Yr</th>
+                <th scope="col" class="align-right">Band</th>
+                <th scope="col" class="align-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="assessmentsBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="assessmentsEmpty" hidden>
+          No saved profiles yet. Open the <a href="index.html#preview" class="inline-link">Risk Preview</a>, adjust the sliders, and click <strong>Save to portal</strong>.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="wordmark wordmark--footer">cadence<span class="wordmark-dot">.</span></a>
+        <p class="footer-note">Private risk-preview workspace.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="admin.html">Admin</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div class="footer-meta num">
+        <span>SUPABASE AUTH + RLS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="portal.js"></script>
+</body>
+</html>
