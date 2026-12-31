@@ -26,6 +26,15 @@ export default async (request) => {
     );
 
     if (!res.ok) {
+      // Log only the upstream status and database error code; never log keys or records.
+      let upstreamCode = "unknown";
+      try {
+        const errorBody = await res.clone().json();
+        if (typeof errorBody?.code === "string") upstreamCode = errorBody.code;
+      } catch {
+        // Keep the log useful even if the upstream response isn't JSON.
+      }
+      console.error(`[cohort-status] Supabase request failed: HTTP ${res.status}; code=${upstreamCode}`);
       return jsonResponse(502, { error: "Unable to read cohort availability right now." });
     }
 
